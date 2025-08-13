@@ -1,0 +1,200 @@
+[gd_scene load_steps=15 format=4 uid="uid://wrspglvsau2h"]
+
+[ext_resource type="Script" uid="uid://b18le6ipi2kud" path="res://scripts/button_game.gd" id="1_1j6vt"]
+[ext_resource type="PackedScene" uid="uid://cpat2etoxuxmx" path="res://scenes/gameover_display.tscn" id="2_apkqr"]
+[ext_resource type="AudioStream" uid="uid://dipyn78mc5l0t" path="res://audio/sounds/alarm.ogg" id="2_oqi3a"]
+[ext_resource type="Texture2D" uid="uid://dcnrg8gb6x0cj" path="res://textures/button-progress.png" id="3_bnp38"]
+[ext_resource type="AudioStream" uid="uid://c623tccqinnwd" path="res://audio/sounds/click.ogg" id="3_m5nmh"]
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_1j6vt"]
+_data = PackedByteArray("AAADAAUAAAABAAAAgAAAAEAAAAC+AQAAUklGRrYBAABXRUJQVlA4TKkBAAAvf8APEC9AkG1TslHd/DJE2jb172i6Dk8Ism1KNqqbX0BAUOT/aAE9+N02CJBj227bQLb/3rEAhQoMViB87hXw++8FIt57oLNXEf1n4LZtHCeB553a9Yn0n1SPT0+7Vk9PG1WnCG8VYfLsulL7FN5VmDyo5cmt5G4DW1GbKS+qtFZ8i/W8EXz2DMqrST5osVzuF0NyZtzbwK4mODXumZSH4NwEp0ZdMO7cqCtGXTConVRYzQUzkgdjNBcMxVPLUjSSh+LjQdNxg/NYfNuJdWZHjxw8q6o91y1rsX+sugxuGdoQrsoD5bE4H1Qda8elq36bmlSVTyPX5R2XLv82NKkqP6j2mt6/juYpa8plvf/GVfn4f4u0l/Kq0mIukEvcgtRMcsgleq/wdrB0tAfiUhxxnVyKuck6Lk2YK24Phk52D8il5eiUTrc3s2fbi1dLgEuwngu+Ge41YS55b/xm8BT3YFza3ujBLJpMNcxFuuciN+Y5LxeWT8UjES60CnGxG3OCVW0FLn5jDrE80spcpwUYxLIVuAQwWGFpnEsBI1jjXBoYxBrn+jkqAQA=")
+size_override = Vector2(128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_apkqr"]
+atlas = SubResource("PortableCompressedTexture2D_1j6vt")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bnp38"]
+atlas = SubResource("PortableCompressedTexture2D_1j6vt")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oqi3a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apkqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apkqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apkqr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_apkqr")
+}],
+"loop": false,
+"name": &"pressed",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bnp38")
+}],
+"loop": false,
+"name": &"unpressed",
+"speed": 10.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bnp38"]
+font_size = 32
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_apkqr"]
+_data = PackedByteArray("AAADAAUAAAABAAAAgAAAAEAAAAAUAQAAUklGRgwBAABXRUJQVlA4TAABAAAvf8APECcgECBESPFrWyBAyLAi2qOQgEx5YIVIQFDk/2gB0ACX/QN2JDmWIsCCfTjANnIATFC0/0YRkmZCzevuK6L/DNy2jaNey/iT0z/TWoCztrvbru0gN+18Ix/ScXHSdAUhhRBFCEmEkEQISYSQRAdZdJBFB4XIIIm5CrKYqyALoIIkBrgIsgAiiBKTweIpDSQhAFACQXIKCFIkgsWLFBCkSgMHiwRQCA1wsh+iVPVDlLJ2SFLVDVHiAvhcAlidcVl6aWvzPFPvuBycWFvruGAm9BVltHqhkup3K4wE6IdSypphSTLKGrumBr9pl8Y4ud4p53g1Dwsm1/n0L7YA")
+size_override = Vector2(128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oqi3a"]
+atlas = SubResource("PortableCompressedTexture2D_apkqr")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5nmh"]
+atlas = SubResource("PortableCompressedTexture2D_apkqr")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qgfjd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqi3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqi3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5nmh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m5nmh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqi3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqi3a")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="ButtonGame" type="Node2D"]
+script = ExtResource("1_1j6vt")
+alarm_max_wait = 13.0
+disarms_for_full_clear = 15
+title = "button"
+background_color = Color(0.8995954, 0.8568937, 0.784569, 1)
+metadata/_custom_type_script = "uid://besehblpnmy2m"
+
+[node name="Background" type="Polygon2D" parent="."]
+
+[node name="TheButton" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(537, 240)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_oqi3a")
+animation = &"unpressed"
+autoplay = "default"
+metadata/_aseprite_wizard_interface_config_ = {
+"animation_section": true,
+"layer_section": true,
+"output_section": true,
+"pending_changes": {},
+"slice_section": true
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "res://textures/raw/button.ase",
+"source_uid": 6185309971144469662
+}
+metadata/_aseprite_wizard_source_file_hash_ = "fcf68be4475a2dee532f2f4d903ca5d3"
+
+[node name="AlarmTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="ClickTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="AlarmSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_oqi3a")
+parameters/looping = true
+
+[node name="ClickSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_m5nmh")
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="ClickTimeLabel" type="Label" parent="Ui"]
+anchors_preset = -1
+offset_left = 462.0
+offset_top = 333.0
+offset_right = 562.0
+offset_bottom = 378.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 1
+text = "0.0000"
+label_settings = SubResource("LabelSettings_bnp38")
+
+[node name="DisarmsRemaining" type="TextureProgressBar" parent="Ui"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_right = 150.0
+offset_bottom = 30.0
+grow_horizontal = 2
+max_value = 15.0
+value = 10.0
+rounded = true
+texture_progress = ExtResource("3_bnp38")
+
+[node name="CautionSign" type="AnimatedSprite2D" parent="Ui"]
+texture_filter = 1
+position = Vector2(227, 138)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_qgfjd")
+frame_progress = 0.33014435
+metadata/_aseprite_wizard_interface_config_ = {
+"animation_section": false,
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "res://textures/raw/caution-sign.ase",
+"source_uid": 3147731369537675351
+}
+metadata/_aseprite_wizard_source_file_hash_ = "d8bbc9c66f7c2dc47e3379588f128746"
+
+[node name="GameoverDisplay" parent="Ui" instance=ExtResource("2_apkqr")]
+visible = false
+
+[connection signal="timeout" from="AlarmTimer" to="." method="_on_alarm_timeout"]
+[connection signal="timeout" from="ClickTimer" to="." method="end_game"]

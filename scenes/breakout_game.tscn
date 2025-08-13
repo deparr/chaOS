@@ -1,0 +1,157 @@
+[gd_scene load_steps=12 format=4 uid="uid://s86yj2reymka"]
+
+[ext_resource type="PackedScene" uid="uid://cpat2etoxuxmx" path="res://scenes/gameover_display.tscn" id="1_1a50v"]
+[ext_resource type="Script" uid="uid://cb7igoj2jcv8x" path="res://scripts/breakout_game.gd" id="1_dxajs"]
+[ext_resource type="AudioStream" uid="uid://cajql2mkhhy3p" path="res://audio/sounds/block.ogg" id="2_wr8ed"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dxajs"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_wr8ed"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_21kx7"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_n8iba"]
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_dxajs"]
+_data = PackedByteArray("AAADAAUAAAABAAAAQAAAABQAAABOAAAAUklGRkYAAABXRUJQVlA4TDoAAAAvP8AEEBcwdoM9RPMfcAg1kWw1nxxUIYEKEajJPS0IzQiI6P8EwPfDWORtRZ8LK9yuMNPnPII65+D/")
+size_override = Vector2(64, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dxajs"]
+size = Vector2(6.0000153, 60)
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_wr8ed"]
+_data = PackedByteArray("AAADAAUAAAABAAAAGAAAABgAAACGAAAAUklGRn4AAABXRUJQVlA4THEAAAAvF8AFECcgECD8H+oQYEMgQPi/c+KAkIDwf6gLIgFBkf+jBeAHXKUOBo0kSelFwQ4KYMAAFi74N7XLqyCi/xPAX1O2osnDthVF3m1bZR3NDOR2ugnIsTd+tAz3Eyz+Q17Fo7WbA7gCUKeSKopCylbwVwA=")
+size_override = Vector2(24, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dxajs"]
+radius = 8.6
+
+[node name="BreakoutGame" type="Node2D"]
+script = ExtResource("1_dxajs")
+tee_offset = Vector2(0, -12)
+block_colors = PackedColorArray(0.99514896, 0.27395758, 0.23209421, 1, 0.8152507, 0.47079715, 0, 1, 0.9013065, 0.79595864, 0.30748522, 1, 0.5468543, 0.70350784, 0.38410568, 1, 0.4366271, 0.5137611, 0.8400777, 1, 1, 1, 1, 1)
+title = "bricks"
+background_color = Color(0, 0, 0, 1)
+metadata/_custom_type_script = "uid://besehblpnmy2m"
+
+[node name="Background" type="Polygon2D" parent="."]
+
+[node name="Walls" type="Node" parent="."]
+
+[node name="Top" type="StaticBody2D" parent="Walls"]
+position = Vector2(657, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Top"]
+shape = SubResource("WorldBoundaryShape2D_dxajs")
+
+[node name="Left" type="StaticBody2D" parent="Walls"]
+position = Vector2(-1, 265)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Left"]
+shape = SubResource("WorldBoundaryShape2D_wr8ed")
+
+[node name="Right" type="StaticBody2D" parent="Walls"]
+position = Vector2(1151, 167)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Right"]
+shape = SubResource("WorldBoundaryShape2D_21kx7")
+
+[node name="Bottom" type="StaticBody2D" parent="Walls"]
+position = Vector2(632, 646)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Bottom"]
+shape = SubResource("WorldBoundaryShape2D_n8iba")
+
+[node name="Blocks" type="Node" parent="."]
+
+[node name="Paddle" type="AnimatableBody2D" parent="."]
+position = Vector2(678, 618)
+sync_to_physics = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Paddle"]
+texture_filter = 1
+texture = SubResource("PortableCompressedTexture2D_dxajs")
+metadata/_aseprite_wizard_interface_config_ = {
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"convert_fps_field": 60.0,
+"convert_ms_field": 16.0,
+"convert_to_fps": false,
+"embed_tex": true,
+"i_mode": 1,
+"keep_anim_length": false,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"player": "",
+"scale": "1.0",
+"slice": "",
+"source": "res://textures/raw/paddle.aseprite",
+"source_uid": 848553029930125007
+}
+metadata/_aseprite_wizard_source_file_hash_ = "8b19a746349a071338f4c6bd04c8a74b"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paddle"]
+position = Vector2(0, -1)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_dxajs")
+
+[node name="Ball" type="CharacterBody2D" parent="."]
+position = Vector2(630, 595)
+scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball"]
+texture_filter = 1
+texture = SubResource("PortableCompressedTexture2D_wr8ed")
+metadata/_aseprite_wizard_interface_config_ = {
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"convert_fps_field": 60.0,
+"convert_ms_field": 16.0,
+"convert_to_fps": false,
+"embed_tex": true,
+"i_mode": 1,
+"keep_anim_length": false,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"player": "",
+"scale": "1.0",
+"slice": "",
+"source": "res://textures/raw/ball.ase",
+"source_uid": 6637325162480390964
+}
+metadata/_aseprite_wizard_source_file_hash_ = "94abf2c306ba73d37d04f184609fd9df"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball"]
+shape = SubResource("CircleShape2D_dxajs")
+
+[node name="BlockSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_wr8ed")
+volume_db = -2.0
+pitch_scale = 1.3
+
+[node name="WallSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_wr8ed")
+volume_db = -2.0
+pitch_scale = 0.4
+
+[node name="TeeTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="GameoverDisplay" parent="Ui" instance=ExtResource("1_1a50v")]
+visible = false
+
+[connection signal="timeout" from="TeeTimer" to="." method="_on_tee_timeout"]

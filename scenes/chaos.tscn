@@ -1,0 +1,380 @@
+[gd_scene load_steps=25 format=3 uid="uid://cdoprofkbd15e"]
+
+[ext_resource type="Script" uid="uid://csgj4oia0x7qe" path="res://scripts/chaos.gd" id="1_pdqhv"]
+[ext_resource type="Theme" uid="uid://ddd3xrrnhkble" path="res://resources/chaos_theme.tres" id="2_xoc5q"]
+[ext_resource type="Script" uid="uid://c3ps4tir881qk" path="res://scripts/settings.gd" id="3_fdthv"]
+[ext_resource type="Script" uid="uid://d276xtbpeonfv" path="res://scripts/login.gd" id="4_ibhub"]
+[ext_resource type="Texture2D" uid="uid://cilxh4w2v2gaf" path="res://textures/icon.png" id="5_qoupk"]
+[ext_resource type="AudioStream" uid="uid://dpn7p24r2dson" path="res://audio/sounds/password_fail.ogg" id="6_4d1bh"]
+[ext_resource type="Script" uid="uid://dfa2c00r46moe" path="res://scripts/game_window.gd" id="7_vwaby"]
+[ext_resource type="PackedScene" uid="uid://wrspglvsau2h" path="res://scenes/button_game.tscn" id="8_bju0b"]
+[ext_resource type="PackedScene" uid="uid://s86yj2reymka" path="res://scenes/breakout_game.tscn" id="9_kk3eh"]
+[ext_resource type="PackedScene" uid="uid://cq56ujeww8csq" path="res://scenes/runner_game.tscn" id="10_edgrh"]
+[ext_resource type="Script" uid="uid://cpediym7o1ewj" path="res://scripts/syslog.gd" id="11_gds7b"]
+[ext_resource type="Script" uid="uid://bsm142ek7et2i" path="res://scripts/syswin.gd" id="12_3e5ay"]
+[ext_resource type="Shader" uid="uid://b4iyb8xve0tgj" path="res://shaders/background.gdshader" id="13_i872q"]
+[ext_resource type="AudioStream" uid="uid://btavwjoytdah" path="res://audio/sounds/bootup.wav" id="14_4vrn1"]
+[ext_resource type="AudioStream" uid="uid://prvx53r3m2jv" path="res://audio/sounds/gong.ogg" id="15_g4xdu"]
+[ext_resource type="AudioStream" uid="uid://b1r57ela3jfc3" path="res://audio/sounds/notify.wav" id="16_xt1mb"]
+[ext_resource type="Texture2D" uid="uid://bggrtmkhfq5ly" path="res://textures/background.png" id="17_drojg"]
+[ext_resource type="Texture2D" uid="uid://b3b2nmax8a1gi" path="res://textures/chaOS-icon.png" id="18_l8rly"]
+[ext_resource type="Script" uid="uid://byk4dpl0sjuj8" path="res://scripts/transition.gd" id="19_2ipk8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_j81pe"]
+font_color = Color(0.890253, 0.24736434, 0.1816566, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o3nlm"]
+shader = ExtResource("13_i872q")
+
+[sub_resource type="LabelSettings" id="LabelSettings_pdqhv"]
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_87xwn"]
+font_size = 32
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_o3nlm"]
+font_size = 32
+font_color = Color(0.8509804, 0.8, 0.29411766, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[node name="chaOS" type="Node2D"]
+script = ExtResource("1_pdqhv")
+win_threshold = 100
+
+[node name="Settings" type="Window" parent="."]
+canvas_item_default_texture_filter = 0
+audio_listener_enable_2d = true
+oversampling_override = 1.0
+title = "settings"
+position = Vector2i(0, 36)
+size = Vector2i(300, 80)
+unresizable = true
+content_scale_aspect = 1
+theme = ExtResource("2_xoc5q")
+
+[node name="SettingsMenu" type="Control" parent="Settings"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_fdthv")
+
+[node name="CenterContainer" type="CenterContainer" parent="Settings/SettingsMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Settings/SettingsMenu/CenterContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Settings/SettingsMenu/CenterContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "volume: "
+
+[node name="VolumeSlider" type="HSlider" parent="Settings/SettingsMenu/CenterContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 4.0
+value = 100.0
+
+[node name="Login" type="Window" parent="."]
+canvas_item_default_texture_filter = 0
+audio_listener_enable_2d = true
+oversampling_override = 1.0
+title = "login"
+position = Vector2i(255, 36)
+size = Vector2i(300, 320)
+unresizable = true
+content_scale_aspect = 1
+
+[node name="LoginUi" type="VBoxContainer" parent="Login"]
+custom_minimum_size = Vector2(128, 0)
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -121.0
+offset_right = 117.0
+offset_bottom = 4.6875
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 22
+script = ExtResource("4_ibhub")
+metadata/_edit_use_anchors_ = true
+
+[node name="Icon" type="TextureRect" parent="Login/LoginUi"]
+layout_mode = 2
+texture = ExtResource("5_qoupk")
+stretch_mode = 5
+
+[node name="InputFields" type="VBoxContainer" parent="Login/LoginUi"]
+layout_mode = 2
+
+[node name="Username" type="LineEdit" parent="Login/LoginUi/InputFields"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+text = "bairakau"
+editable = false
+emoji_menu_enabled = false
+
+[node name="Password" type="LineEdit" parent="Login/LoginUi/InputFields"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+placeholder_text = "password"
+middle_mouse_paste_enabled = false
+caret_blink = true
+
+[node name="LoginFailure" type="Label" parent="Login/LoginUi/InputFields"]
+layout_mode = 2
+text = "incorrect password"
+label_settings = SubResource("LabelSettings_j81pe")
+horizontal_alignment = 1
+
+[node name="LoginButton" type="Button" parent="Login/LoginUi"]
+layout_mode = 2
+text = "login"
+
+[node name="PasswordFailSound" type="AudioStreamPlayer2D" parent="Login/LoginUi"]
+stream = ExtResource("6_4d1bh")
+
+[node name="Button" type="Window" parent="."]
+oversampling_override = 1.0
+title = "button"
+position = Vector2i(15, 36)
+size = Vector2i(300, 300)
+script = ExtResource("7_vwaby")
+metadata/_custom_type_script = "uid://dfa2c00r46moe"
+
+[node name="ButtonGame" parent="Button" instance=ExtResource("8_bju0b")]
+
+[node name="Breakout" type="Window" parent="."]
+oversampling_override = 1.0
+title = "breakout"
+position = Vector2i(255, 36)
+size = Vector2i(300, 300)
+unresizable = true
+script = ExtResource("7_vwaby")
+metadata/_custom_type_script = "uid://dfa2c00r46moe"
+
+[node name="BreakoutGame" parent="Breakout" instance=ExtResource("9_kk3eh")]
+
+[node name="Runner" type="Window" parent="."]
+oversampling_override = 1.0
+title = "runner"
+position = Vector2i(255, 36)
+size = Vector2i(300, 300)
+unresizable = true
+script = ExtResource("7_vwaby")
+metadata/_custom_type_script = "uid://dfa2c00r46moe"
+
+[node name="RunnerGame" parent="Runner" instance=ExtResource("10_edgrh")]
+
+[node name="Log" type="Window" parent="."]
+oversampling_override = 1.0
+title = "syslog"
+position = Vector2i(505, 36)
+size = Vector2i(50, 50)
+unresizable = true
+
+[node name="Logfile" type="TextEdit" parent="Log"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+editable = false
+context_menu_enabled = false
+drag_and_drop_selection_enabled = false
+script = ExtResource("11_gds7b")
+
+[node name="Win" type="Window" parent="."]
+oversampling_override = 1.0
+title = "win"
+position = Vector2i(426, 174)
+size = Vector2i(300, 300)
+script = ExtResource("12_3e5ay")
+
+[node name="Ui" type="CanvasLayer" parent="Win"]
+
+[node name="ColorRect" type="ColorRect" parent="Win/Ui"]
+material = SubResource("ShaderMaterial_o3nlm")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WinMessage" type="RichTextLabel" parent="Win/Ui"]
+custom_minimum_size = Vector2(0, 120)
+anchors_preset = -1
+anchor_right = 1.0
+offset_top = -1.0
+offset_bottom = 119.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "[rainbow freq=0.15 sat=0.8 val=0.8][wave amp=50.0 freq=5.0][center]You Win![/center][/wave][/rainbow]"
+
+[node name="Label" type="Label" parent="Win/Ui"]
+anchors_preset = -1
+offset_left = 76.0
+offset_top = 276.0
+offset_right = 228.0
+offset_bottom = 292.0
+text = "Thanks for playing!"
+label_settings = SubResource("LabelSettings_pdqhv")
+
+[node name="ScoreBox" type="HBoxContainer" parent="Win/Ui"]
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Label" type="Label" parent="Win/Ui/ScoreBox"]
+layout_mode = 2
+text = "SCORE:"
+label_settings = SubResource("LabelSettings_87xwn")
+
+[node name="Score" type="Label" parent="Win/Ui/ScoreBox"]
+layout_mode = 2
+text = "value"
+label_settings = SubResource("LabelSettings_o3nlm")
+
+[node name="Quit" type="Button" parent="Win/Ui"]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = 67.0
+offset_right = 132.0
+offset_bottom = 91.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "get to work"
+
+[node name="TimeTimer" type="Timer" parent="."]
+wait_time = 10.0
+autostart = true
+
+[node name="GameStartTimer" type="Timer" parent="."]
+
+[node name="BootupSound" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("14_4vrn1")
+
+[node name="GameoverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_g4xdu")
+
+[node name="NotifSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_xt1mb")
+volume_db = -4.0
+pitch_scale = 0.85
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="Ui"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_xoc5q")
+texture = ExtResource("17_drojg")
+
+[node name="ColorRect" type="ColorRect" parent="Ui"]
+custom_minimum_size = Vector2(0, 40)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+color = Color(0.23031491, 0.23031494, 0.23031494, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Ui/ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_right = 10
+
+[node name="Taskbar" type="HBoxContainer" parent="Ui/ColorRect/MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Icon" type="TextureRect" parent="Ui/ColorRect/MarginContainer/Taskbar"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("18_l8rly")
+
+[node name="ScoreContainer" type="HBoxContainer" parent="Ui/ColorRect/MarginContainer/Taskbar"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Score" type="Label" parent="Ui/ColorRect/MarginContainer/Taskbar/ScoreContainer"]
+layout_mode = 2
+text = "SCORE:"
+
+[node name="ScoreValue" type="Label" parent="Ui/ColorRect/MarginContainer/Taskbar/ScoreContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0000"
+
+[node name="TimeDate" type="HBoxContainer" parent="Ui/ColorRect/MarginContainer/Taskbar"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Time" type="Label" parent="Ui/ColorRect/MarginContainer/Taskbar/TimeDate"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "time"
+
+[node name="Label" type="Label" parent="Ui/ColorRect/MarginContainer/Taskbar/TimeDate"]
+layout_mode = 2
+text = "|"
+
+[node name="Date" type="Label" parent="Ui/ColorRect/MarginContainer/Taskbar/TimeDate"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "date"
+
+[node name="Transition" type="ColorRect" parent="Ui"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07683582, 0.07683582, 0.07683582, 1)
+script = ExtResource("19_2ipk8")
+duration = 1.4000000000087311
+
+[connection signal="timeout" from="TimeTimer" to="." method="_on_time_timeout"]

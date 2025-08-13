@@ -1,0 +1,7 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://ddd3xrrnhkble"]
+
+[ext_resource type="FontFile" uid="uid://c8l05bfi6e813" path="res://resources/Greybeard-16px.ttf" id="1_vvyoh"]
+
+[resource]
+default_font = ExtResource("1_vvyoh")
+default_font_size = 16

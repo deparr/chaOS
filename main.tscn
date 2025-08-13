@@ -1,0 +1,80 @@
+[gd_scene load_steps=4 format=3 uid="uid://cns1xtsf6ehbm"]
+
+[ext_resource type="Script" uid="uid://ckji8n6xyx1ex" path="res://scripts/main.gd" id="1_ig7tw"]
+[ext_resource type="AudioStream" uid="uid://f7fp0r3qbidw" path="res://audio/sounds/button.ogg" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://d25vff26nt577" path="res://textures/power-button.png" id="2_h2yge"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05353056, 0.050769933, 0.14324197, 1)
+
+[node name="PowerButton" type="TextureButton" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("2_h2yge")
+texture_pressed = ExtResource("2_h2yge")
+metadata/_aseprite_wizard_interface_config_ = {
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"convert_fps_field": 60.0,
+"convert_ms_field": 16.0,
+"convert_to_fps": false,
+"embed_tex": true,
+"i_mode": 1,
+"keep_anim_length": false,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"player": "",
+"scale": "1.0",
+"slice": "",
+"source": "res://textures/raw/power-button.ase",
+"source_uid": 5982411028669491939
+}
+metadata/_aseprite_wizard_source_file_hash_ = "4e5d2acd53e0c493ca91f7a74c36d64a"
+
+[node name="Transition" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 0)
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_0xm2m")
+
+[connection signal="pressed" from="PowerButton" to="." method="_on_power_button_pressed"]

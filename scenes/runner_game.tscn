@@ -1,0 +1,240 @@
+[gd_scene load_steps=17 format=4 uid="uid://cq56ujeww8csq"]
+
+[ext_resource type="Script" uid="uid://cp6q722f2fs5q" path="res://scripts/runner_game.gd" id="1_j5wn1"]
+[ext_resource type="AudioStream" uid="uid://dlt3cglfnfct6" path="res://audio/sounds/timpani.ogg" id="2_ncfov"]
+[ext_resource type="PackedScene" uid="uid://cpat2etoxuxmx" path="res://scenes/gameover_display.tscn" id="2_qmnkl"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_j5wn1"]
+friction = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5wn1"]
+size = Vector2(280, 16)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qmnkl"]
+friction = 0.0
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_qmnkl"]
+_data = PackedByteArray("AAADAAUAAAABAAAASwAAABAAAAAmAAAAUklGRh4AAABXRUJQVlA4TBEAAAAvSsADAAdQqdZUpf+BiOh/AAA=")
+size_override = Vector2(75, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ncfov"]
+size = Vector2(16, 73)
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_j5wn1"]
+_data = PackedByteArray("AAADAAUAAAABAAAAIAAAAB4AAAA2AAAAUklGRi4AAABXRUJQVlA4TCEAAAAvH0AHEA8wxzM2TfMf8DDTto2ZlT+nbkOwP6L/Ab3LLwAA")
+size_override = Vector2(32, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qmnkl"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lwiw0"]
+size = Vector2(100, 514)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1hp88"]
+size = Vector2(1000, 60)
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_ncfov"]
+_data = PackedByteArray("AAADAAUAAAABAAAAgAAAAEAAAAAUAQAAUklGRgwBAABXRUJQVlA4TAABAAAvf8APECcgECBESPFrWyBAyLAi2qOQgEx5YIVIQFDk/2gB0ACX/QN2JDmWIsCCfTjANnIATFC0/0YRkmZCzevuK6L/DNy2jaNey/iT0z/TWoCztrvbru0gN+18Ix/ScXHSdAUhhRBFCEmEkEQISYSQRAdZdJBFB4XIIIm5CrKYqyALoIIkBrgIsgAiiBKTweIpDSQhAFACQXIKCFIkgsWLFBCkSgMHiwRQCA1wsh+iVPVDlLJ2SFLVDVHiAvhcAlidcVl6aWvzPFPvuBycWFvruGAm9BVltHqhkup3K4wE6IdSypphSTLKGrumBr9pl8Y4ud4p53g1Dwsm1/n0L7YA")
+size_override = Vector2(128, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hp88"]
+atlas = SubResource("PortableCompressedTexture2D_ncfov")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwiw0"]
+atlas = SubResource("PortableCompressedTexture2D_ncfov")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xwi5o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hp88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hp88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwiw0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwiw0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hp88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hp88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwiw0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwiw0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hp88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hp88")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="RunnerGame" type="Node2D"]
+script = ExtResource("1_j5wn1")
+title = "jumper"
+background_color = Color(0.8326569, 0.94110256, 0.81233954, 1)
+metadata/_custom_type_script = "uid://besehblpnmy2m"
+
+[node name="Background" type="Polygon2D" parent="."]
+
+[node name="Platform" type="StaticBody2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_j5wn1")
+
+[node name="Polygon2D" type="Polygon2D" parent="Platform"]
+color = Color(0.20588613, 0.32117942, 0.16651937, 1)
+polygon = PackedVector2Array(140, -8, 140, 8, -140, 8, -140, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("RectangleShape2D_j5wn1")
+
+[node name="Wall" type="AnimatableBody2D" parent="."]
+position = Vector2(13, -55)
+collision_layer = 2
+collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_qmnkl")
+constant_linear_velocity = Vector2(-30, 0)
+sync_to_physics = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Wall"]
+texture_filter = 1
+rotation = 1.5707964
+texture = SubResource("PortableCompressedTexture2D_qmnkl")
+metadata/_aseprite_wizard_interface_config_ = {
+"output_section": false,
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"convert_fps_field": 60.0,
+"convert_ms_field": 16.0,
+"convert_to_fps": false,
+"embed_tex": true,
+"i_mode": 1,
+"keep_anim_length": false,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"player": "",
+"scale": "1.0",
+"slice": "",
+"source": "res://textures/raw/runner-wall.ase",
+"source_uid": 5759514985213948961
+}
+metadata/_aseprite_wizard_source_file_hash_ = "6d82eaa4bcb44178a7a0f30cba94e3eb"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_ncfov")
+
+[node name="Bro" type="CharacterBody2D" parent="."]
+position = Vector2(70, -28)
+collision_layer = 2
+collision_mask = 2
+floor_block_on_wall = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Bro"]
+texture_filter = 1
+texture = SubResource("PortableCompressedTexture2D_j5wn1")
+metadata/_aseprite_wizard_interface_config_ = {
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"convert_fps_field": 60.0,
+"convert_ms_field": 16.0,
+"convert_to_fps": false,
+"embed_tex": true,
+"i_mode": 1,
+"keep_anim_length": false,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"player": "",
+"scale": "1.0",
+"slice": "",
+"source": "res://textures/raw/bro.ase",
+"source_uid": 7946416487282135773
+}
+metadata/_aseprite_wizard_source_file_hash_ = "ca3e9d9bce5981da43938e697e931de1"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bro"]
+shape = SubResource("RectangleShape2D_qmnkl")
+
+[node name="DeathPlane" type="Area2D" parent="."]
+position = Vector2(-40, 150)
+collision_layer = 2
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathPlane"]
+position = Vector2(-40, 0)
+shape = SubResource("RectangleShape2D_lwiw0")
+
+[node name="DeathPlane2" type="Area2D" parent="."]
+position = Vector2(150, 320)
+collision_layer = 2
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathPlane2"]
+shape = SubResource("RectangleShape2D_1hp88")
+
+[node name="CautionSign" type="AnimatedSprite2D" parent="."]
+modulate = Color(0.6273844, 0.916648, 0.62248397, 1)
+texture_filter = 1
+scale = Vector2(0.75, 0.75)
+sprite_frames = SubResource("SpriteFrames_xwi5o")
+frame = 9
+frame_progress = 1.0
+metadata/_aseprite_wizard_interface_config_ = {
+"animation_section": false,
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "res://textures/raw/caution-sign.ase",
+"source_uid": 3147731369537675351
+}
+metadata/_aseprite_wizard_source_file_hash_ = "d8bbc9c66f7c2dc47e3379588f128746"
+
+[node name="WallTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="WallIncomingSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_ncfov")
+volume_db = 4.0
+
+[node name="Ui" type="CanvasLayer" parent="."]
+
+[node name="GameoverDisplay" parent="Ui" instance=ExtResource("2_qmnkl")]
+visible = false
+
+[connection signal="body_entered" from="DeathPlane" to="." method="_on_death_plane_body_entered"]
+[connection signal="body_entered" from="DeathPlane2" to="." method="_on_death_plane_body_entered"]
+[connection signal="timeout" from="WallTimer" to="." method="_on_wall_timeout"]
